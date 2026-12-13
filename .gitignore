@@ -1,0 +1,19 @@
+# Dataset crudo MEF (80 GB)
+src/efsrt_ml_mef/data/originales/*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Entorno virtual
+.venv/
+venv/
+
+# Excepción para conservar carpetas vacías
+!**/data/originales/.gitkeep
+
+# Archivos temporales
+*.log
+.DS_Store
+Thumbs.db
