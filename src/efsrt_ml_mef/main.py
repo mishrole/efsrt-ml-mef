@@ -70,7 +70,7 @@ def _construir_dataset() -> None:
 
 
 def main() -> None:
-  _construir_dataset()
+  # _construir_dataset()
   ejecutar_modelado(evaluar_externo=True)
   ejecutar_inferencia(anio=2026, cantidad=25)
   diagnosticar_antecedentes_2024_2025()

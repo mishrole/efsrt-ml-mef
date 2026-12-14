@@ -12,13 +12,18 @@ from efsrt_ml_mef.app.modelado.dataset.seleccionar_caracteristicas import (
 )
 from efsrt_ml_mef.app.modelado.entrenamiento.entrenar_modelo import entrenar_modelo
 from efsrt_ml_mef.app.modelado.evaluacion.evaluar_modelo import evaluar_modelo
-from efsrt_ml_mef.app.modelado.evaluacion.evaluar_ranking_modelos import evaluar_ranking_modelos
+from efsrt_ml_mef.app.modelado.evaluacion.evaluar_ranking_modelos import (
+    evaluar_ranking_modelos,
+)
 from efsrt_ml_mef.app.modelado.preprocesado.verificar_matriz import verificar_matriz
 from efsrt_ml_mef.app.modelado.ranking.construir_ranking import construir_ranking
 from efsrt_ml_mef.app.modelado.ranking.exportar_ranking import exportar_ranking
-from efsrt_ml_mef.constantes import ALGORITHMS, MODELOS_ARTEFACTOS_DIRECTORIO, RANKINGS_ARTEFACTOS_DIRECTORIO
+from efsrt_ml_mef.constantes import (
+    ALGORITHMS,
+    MODELOS_ARTEFACTOS_DIRECTORIO,
+    RANKINGS_ARTEFACTOS_DIRECTORIO,
+)
 from efsrt_ml_mef.utils.mostrar_mensaje import mostrar_mensaje
-
 
 """Entrena seis modelos, compara en 2024 y reserva 2025 hasta solicitarlo.
 La selección de modelos usa PR-AUC de 2024. No realiza tuning en 2025.
@@ -29,7 +34,7 @@ def ejecutar_modelado(
     evaluar_externo: bool = False,
     rutas=None,
     directorio_modelos: Path = MODELOS_ARTEFACTOS_DIRECTORIO,
-    directorio_rankings: Path = RANKINGS_ARTEFACTOS_DIRECTORIO
+    directorio_rankings: Path = RANKINGS_ARTEFACTOS_DIRECTORIO,
 ) -> pd.DataFrame:
 
     conjuntos = cargar_conjuntos(rutas)
@@ -50,13 +55,13 @@ def ejecutar_modelado(
         prueba, etiquetas_prueba = seleccionar_caracteristicas(
             conjuntos["test"], trimestre, columnas
         )
-        
+
         verificar_matriz(entrenamiento)
         verificar_matriz(prueba)
 
         for algoritmo in ALGORITHMS:
             modelo = entrenar_modelo(algoritmo, entrenamiento, etiquetas_entrenamiento)
-            metricas = evaluar_modelo(modelo, prueba, etiquetas_prueba)
+            metricas = evaluar_modelo(modelo, prueba, etiquetas_prueba, etiqueta_grafico="test_2024")
             resultados.append(
                 {
                     "trimestre": trimestre,
@@ -74,6 +79,7 @@ def ejecutar_modelado(
     seleccion = tabla_test.sort_values(
         ["trimestre", "pr_auc", "f1"], ascending=[True, False, False]
     ).drop_duplicates("trimestre")
+
     if evaluar_externo:
         for seleccionado in seleccion.itertuples(index=False):
             trimestre = int(seleccionado.trimestre)
@@ -85,6 +91,7 @@ def ejecutar_modelado(
                 modelos[(trimestre, seleccionado.algoritmo)],
                 validacion,
                 etiquetas_validacion,
+                etiqueta_grafico="validacion_2025"
             )
             resultados.append(
                 {
