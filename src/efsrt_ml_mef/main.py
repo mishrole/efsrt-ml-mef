@@ -6,6 +6,7 @@ from efsrt_ml_mef.app.exploracion.ejecutar_exploracion import ejecutar_exploraci
 from efsrt_ml_mef.app.inferencia.ejecutar_inferencia import ejecutar_inferencia
 from efsrt_ml_mef.app.modelado.ejecutar_modelado import ejecutar_modelado
 from efsrt_ml_mef.app.modelado.historico.ejecutar_historicos import ejecutar_historicos
+from efsrt_ml_mef.app.modelado.ranking.usar_rankings import usar_rankings
 from efsrt_ml_mef.app.post_inferencia.diagnosticar_antecedentes_2024_2025 import diagnosticar_antecedentes_2024_2025
 from efsrt_ml_mef.app.preparacion.clasificacion.ejecutar_clasificacion_riesgo import ejecutar_clasificacion_riesgo
 from efsrt_ml_mef.app.preparacion.consolidacion.ejecutar_consolidacion import ejecutar_consolidacion
@@ -74,4 +75,4 @@ def main() -> None:
   ejecutar_modelado(evaluar_externo=True)
   ejecutar_inferencia(anio=2026, cantidad=25)
   diagnosticar_antecedentes_2024_2025()
-
+  usar_rankings(anio=2026, top_k=25, hasta_q=3)
